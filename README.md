@@ -36,8 +36,7 @@ BFS, Dijkstra, and A* returned the same shortest-path length in all three solvab
 
 Nine figures from the project report are included here: the maze-to-graph model, solver workflow, 5 × 5 sample input and solution, larger maze run, and algorithm comparison charts.
 
-<table>
-<tr><td align="center"><b>Institution logo shown in the report</b><br><img src="images/institution-logo.jpg" width="300" alt="Institution logo from the project report"></td><td align="center"><b>Maze and equivalent graph</b><br><img src="images/maze-and-graph.png" width="500" alt="Maze grid and its equivalent graph representation"></td></tr>
+</td><td align="center"><b>Maze and equivalent graph</b><br><img src="images/maze-and-graph.png" width="500" alt="Maze grid and its equivalent graph representation"></td></tr>
 <tr><td align="center"><b>Solver workflow</b><br><img src="images/solver-flowchart.png" width="500" alt="Flowchart showing maze parsing, graph construction, search algorithms, and path output"></td><td align="center"><b>Algorithm comparison</b><br><img src="images/algorithm-results.png" width="500" alt="Charts comparing path lengths and expanded nodes"></td></tr>
 </table>
 
