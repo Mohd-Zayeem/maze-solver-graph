@@ -1,35 +1,66 @@
-# Maze Solver Using Graphs
+<table>
+<tr>
+<td width="150" align="center"><img src="maze-icon.svg" width="120" alt="Maze with a highlighted solution path"></td>
+<td>
+<h1>Maze Solver Using Graphs</h1>
+<p>A C++17 maze solver that models open cells as a graph and compares BFS, DFS, Dijkstra’s algorithm, and A* search.</p>
+<img src="project-badges.svg" width="444" alt="C++17, Graph Search, MIT License">
+</td>
+</tr>
+</table>
 
-A C++17 maze solver that models open cells as vertices in an adjacency-list graph and compares Breadth-First Search (BFS), Depth-First Search (DFS), Dijkstra's algorithm, and A* search.
+This Data Structures project turns a rectangular text maze into an undirected graph. Each open cell is a vertex, and edges connect horizontally or vertically adjacent cells. The solver searches the same graph with four algorithms and prints each route along with path length, expanded nodes, and elapsed time.
 
-## Features
+## Algorithms
 
-- Reads a maze from a text file or uses a built-in demo.
-- Finds and displays paths for four graph-search algorithms.
-- Reports path length, expanded nodes, and elapsed time.
-- Validates maze dimensions, row lengths, and start/end markers.
+| Algorithm | Search structure | What it shows |
+| --- | --- | --- |
+| Breadth-First Search (BFS) | FIFO queue | Finds a shortest path when every move has equal cost. |
+| Depth-First Search (DFS) | LIFO stack | Finds a route, but the route may be longer than the shortest path. |
+| Dijkstra | Min-priority queue | Finds shortest paths for non-negative costs; with unit costs it agrees with BFS. |
+| A* | Min-priority queue and Manhattan heuristic | Uses distance to the goal to guide search while preserving shortest-path results on this grid. |
 
-## Maze format
+## Results reported in the project report
 
-Use `#` for a wall, a space for an open cell, `S` for the start, and `E` for the destination. Every row must have the same width and the maze must contain exactly one `S` and one `E`. The maximum supported size is 200 by 200 cells.
+The report compares a perfect maze (T1), a random-obstacle grid (T2), a larger maze with loops (T3), and an unreachable goal (T4). The figures below are the report’s recorded results.
 
-## Build
+| Case | Shortest path | DFS path | BFS expanded | A* expanded |
+| --- | ---: | ---: | ---: | ---: |
+| T1, perfect maze | 36 | 36 | 44 | 39 |
+| T2, random obstacles | 65 | 121 | 372 | 213 |
+| T3, larger maze with loops | 236 | 632 | 1,568 | 1,248 |
+
+BFS, Dijkstra, and A* returned the same shortest-path length in all three solvable cases. A* expanded fewer nodes than BFS in each case. In T4, the graph had 28 open vertices, of which 10 were reachable from the start; each algorithm reported that no path existed.
+
+## Build and run
 
 Requires a C++17 compiler such as GCC.
 
 ```sh
 g++ -std=c++17 -Wall -Wextra -pedantic -O2 -o maze_solver maze_solver.cpp
+
+./maze_solver                 # run the built-in demo maze
+./maze_solver my_maze.txt     # solve a maze from a text file
 ```
 
-## Run
+On Windows, run the generated program as maze_solver.exe or ./maze_solver.exe.
 
-```sh
-./maze_solver                 # built-in demo maze
-./maze_solver my_maze.txt     # solve a maze from a file
+## Maze input format
+
+Use # for a wall, a space for an open cell, S for the start, and E for the goal. All rows must have the same width, and the maze must contain exactly one S and one E. The maximum supported size is 200 × 200 cells.
+
+```text
+#######
+#S   E#
+#######
 ```
 
-On Windows, run the generated program as `maze_solver.exe`.
+Blank lines are ignored. Pass the maze filename as the program’s only argument; with no argument, it uses the built-in demo.
 
-## Project report
+## Repository contents
 
-`Maze_Solver_Graph_Report_Cpp.docx` contains the project write-up and complete C++ source listing.
+- [maze_solver.cpp](maze_solver.cpp): complete C++17 implementation.
+- [maze-icon.svg](maze-icon.svg) and [project-badges.svg](project-badges.svg): README graphics.
+- [LICENSE](LICENSE): MIT License.
+
+The full project report is not included in this repository. The README summarizes the implementation and the report’s recorded evaluation results.
