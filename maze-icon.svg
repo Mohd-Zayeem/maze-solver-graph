@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144" role="img" aria-labelledby="title desc">
+<title id="title">Maze solver icon</title><desc id="desc">A maze with a blue solution path between start and exit.</desc>
+<rect width="144" height="144" rx="24" fill="#eff6ff"/>
+<rect x="18" y="18" width="108" height="108" rx="12" fill="#fff" stroke="#172554" stroke-width="6"/>
+<g stroke="#172554" stroke-width="7" stroke-linecap="round">
+<path d="M42 21v27M66 21v15M90 21v27M114 21v15M21 48h21M66 48h24M114 48h9M42 48v27M66 36v39M90 48v27M21 75h21M66 75h24M114 48v51M42 75v27M66 75v27M90 75v27M21 102h21M66 102h24M90 102h24"/>
+</g>
+<path d="M29 38h25v24h24v24h24V62h19" fill="none" stroke="#0284c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="29" cy="38" r="8" fill="#16a34a" stroke="#fff" stroke-width="3"/>
+<circle cx="121" cy="62" r="8" fill="#ef4444" stroke="#fff" stroke-width="3"/>
+</svg>
